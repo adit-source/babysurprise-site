@@ -35,11 +35,11 @@ h1{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clam
 @keyframes pulse{50%{transform:scale(1.06)}}
 .heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise linear forwards;opacity:.8}
 @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-#p2{background:radial-gradient(ellipse at 50% 28%,rgba(31,108,74,.42),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(243,211,122,.07),transparent 32%),#031810;overflow-y:auto;color:var(--cream)}
+#photoPage{background:radial-gradient(ellipse at 50% 28%,rgba(31,108,74,.42),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(243,211,122,.07),transparent 32%),#031810;overflow-y:auto;color:var(--cream)}
 .photo-frame{position:relative;padding:7px;border-radius:23px;background:linear-gradient(145deg,#fff0bd,#b89243 32%,#f3d37a 68%,#9f7830);box-shadow:0 20px 60px rgba(0,0,0,.38),0 0 42px rgba(243,211,122,.16)}
 .photo-frame:after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.42);border-radius:19px;pointer-events:none}
 canvas{display:block;max-width:calc(100vw - 64px);border-radius:17px;box-shadow:0 0 30px rgba(11,61,46,.3);background:#04140e}
-#p2:not(.photo-revealed) #msg,#p2:not(.photo-revealed) .love-note{visibility:hidden}
+#photoPage:not(.photo-revealed) #msg,#photoPage:not(.photo-revealed) .love-note{visibility:hidden}
 canvas.photo-touch{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 #msg{margin-top:22px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(34px,10vw,52px);color:var(--cream);min-height:64px;text-shadow:0 3px 24px rgba(243,211,122,.34)}
 #msg b{color:var(--gold);font-weight:600}
@@ -57,15 +57,35 @@ canvas.photo-touch{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:
   <div class="card">
     <div class="gift">🎁</div><br>
     <h1>Hey, <span id="nm"></span></h1>
-    <p class="sub">Ek chhota sa surprise…<br>aur dil se ek sorry ❤️</p>
-    <button class="btn" id="go">Surprise kholo ✨</button>
+    <p class="sub">I made a little surprise just for you.<br>There's a small apology tucked inside, too.</p>
+    <button class="btn" id="go">Let's begin ✨</button>
   </div>
 </div>
 
 <div class="page hide" id="p2">
+  <div class="card">
+    <div class="gift">💌</div><br>
+    <span class="tag">a little note for you</span>
+    <h1>You make life sweeter</h1>
+    <p class="sub">Even the simplest moments feel special with you. ❤️</p>
+    <button class="btn" id="next1">Next →</button>
+  </div>
+</div>
+
+<div class="page hide" id="p3">
+  <div class="card">
+    <div class="gift">🤍</div><br>
+    <span class="tag">one more thing</span>
+    <h1>From my heart</h1>
+    <p class="sub">I'm sorry for the times I fell short.<br>I care about you, always.</p>
+    <button class="btn" id="next2">See your surprise ✨</button>
+  </div>
+</div>
+
+<div class="page hide" id="photoPage">
   <div class="photo-frame"><canvas id="cv" class="photo-touch"></canvas></div>
   <p id="msg"></p>
-  <p class="love-note">Main hoon na—hamesha tumhare saath ❤️</p>
+  <p class="love-note">I'm always by your side ❤️</p>
 </div>
 
 <div class="tools"><label>📷 photo<input type="file" id="pick" accept="image/*" hidden></label></div>
@@ -144,7 +164,7 @@ function animate(){
       ctx.save();
       if(photoClear){
         revealProgress=Math.min(1,revealProgress+0.028);
-        if(revealProgress===1)$('p2').classList.add('photo-revealed');
+        if(revealProgress===1)$('photoPage').classList.add('photo-revealed');
       }
       const blur=Math.round(40*(1-revealProgress));
       ctx.filter=`blur(${blur}px) brightness(${0.68+revealProgress*0.32}) saturate(${0.5+revealProgress*0.5})`;
@@ -253,20 +273,26 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',()=>{activeTouch=false});
 
 function start(){
-  $('p1').classList.add('hide');$('p2').classList.remove('hide');
-  $('p2').classList.remove('photo-revealed');
+  showPage('photoPage');
+  $('photoPage').classList.remove('photo-revealed');
   $('msg').innerHTML='';
   photoClear=false;
   revealProgress=0;
   load(IMG_SRC,im=>{realImg=im;build(im);animate()});
 }
-$('go').onclick=start;
+function showPage(id){
+  document.querySelectorAll('.page').forEach(page=>page.classList.add('hide'));
+  $(id).classList.remove('hide');
+}
+$('go').onclick=()=>showPage('p2');
+$('next1').onclick=()=>showPage('p3');
+$('next2').onclick=start;
 $('pick').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const rd=new FileReader();rd.onload=()=>{
     IMG_SRC=rd.result;
     load(IMG_SRC,im=>{
-      realImg=im;photoClear=false;revealProgress=0;$('p2').classList.remove('photo-revealed');build(im);typing++;animate();
+      realImg=im;photoClear=false;revealProgress=0;$('photoPage').classList.remove('photo-revealed');build(im);typing++;animate();
     });
   };rd.readAsDataURL(f);
 };
