@@ -25,6 +25,7 @@ body{font-family:Poppins,system-ui,sans-serif;overflow:hidden;background:radial-
 @keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}
 .tag{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f8df9b;border:1px solid rgba(243,211,122,.45);background:rgba(243,211,122,.07);padding:7px 16px;border-radius:50px}
 h1{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(46px,13vw,70px);line-height:1.08;margin-top:20px;background:linear-gradient(120deg,#fff6e3,#f3d37a 55%,#fff6e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(243,211,122,.35))}
+#p1 h1{font-size:clamp(34px,10vw,50px);margin-top:18px}
 .sub{margin-top:18px;font-weight:300;line-height:1.9;font-size:15px;color:rgba(255,246,227,.88)}
 .sub em{font-style:normal;color:var(--gold)}
 .btn{margin-top:30px;background:linear-gradient(135deg,#fff8e9,#f3d37a 62%,#e8bd59);border:1px solid rgba(255,255,255,.4);color:#082e22;font:500 15px Poppins,sans-serif;padding:15px 30px;border-radius:50px;cursor:pointer;box-shadow:0 12px 32px rgba(243,211,122,.25),inset 0 1px rgba(255,255,255,.8);animation:pulse 2.8s ease-in-out infinite;transition:transform .2s,box-shadow .2s}
@@ -55,9 +56,8 @@ canvas.photo-touch{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:
 <div class="page" id="p1">
   <div class="card">
     <div class="gift">🎁</div><br>
-    <span class="tag">psst… ek surprise hai</span>
-    <h1>Hey,<br><span id="nm"></span></h1>
-    <p class="sub">Tumhare liye dil se ek chhota sa <em>surprise</em>…<br>Ek pyaari si sorry bhi chhupi hai 🤍<br>Tayyar ho?</p>
+    <h1>Hey, <span id="nm"></span></h1>
+    <p class="sub">Ek chhota sa surprise…<br>aur dil se ek sorry ❤️</p>
     <button class="btn" id="go">Surprise kholo ✨</button>
   </div>
 </div>
@@ -146,12 +146,12 @@ function animate(){
         revealProgress=Math.min(1,revealProgress+0.028);
         if(revealProgress===1)$('p2').classList.add('photo-revealed');
       }
-      const blur=Math.round(18*(1-revealProgress));
-      ctx.filter=`blur(${blur}px) brightness(${0.72+revealProgress*0.28}) saturate(${0.65+revealProgress*0.35})`;
+      const blur=Math.round(40*(1-revealProgress));
+      ctx.filter=`blur(${blur}px) brightness(${0.68+revealProgress*0.32}) saturate(${0.5+revealProgress*0.5})`;
       ctx.drawImage(realImg,0,0,lw,lh);
       ctx.filter='none';
       ctx.globalCompositeOperation='source-over';
-      ctx.fillStyle=`rgba(11,61,46,${0.72*(1-revealProgress)})`;
+      ctx.fillStyle=`rgba(11,61,46,${0.82*(1-revealProgress)})`;
       ctx.fillRect(0,0,lw,lh);
       if(revealProgress>0){
         ctx.fillStyle=`rgba(255,246,227,${0.12*(1-revealProgress)})`;
